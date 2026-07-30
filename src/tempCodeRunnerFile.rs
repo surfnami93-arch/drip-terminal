@@ -1,0 +1,1 @@
+unwrap_or_else(|_| evalexpr::Value::from(0.0)
