@@ -73,7 +73,6 @@
             InstallerVersion='450'
             Languages='1033'
             Compressed='yes'
-            InstallScope='perMachine'
             SummaryCodepage='1252'
             />
 
@@ -83,6 +82,11 @@
 
         <Media Id='1' Cabinet='media1.cab' EmbedCab='yes' DiskPrompt='CD-ROM #1'/>
         <Property Id='DiskPrompt' Value='drip-terminal Installation'/>
+
+        <!-- The following two properties are used to set the installation folder name and
+        the installation folder location. The installation folder name is set to -->
+        <Property Id="ApplicationFolderName" Value="drip-terminal" />
+        <Property Id="WixAppFolder" Value="WixPerMachineFolder" />
 
         <Directory Id='TARGETDIR' Name='SourceDir'>
             <Directory Id='$(var.PlatformProgramFilesFolder)' Name='PFiles'>
@@ -97,7 +101,7 @@
                     <Component Id='License' Guid='*'>
                         <File Id='LicenseFile'
                             DiskId='1'
-                            Source='C:\\Users\\surfn\\Rust for Project\\drip-terminal\\LICENSE.rtf'
+                            Source='LICENSE.rtf'
                             KeyPath='yes'/>
                     </Component>
                     
@@ -161,8 +165,8 @@
           The product icon is the graphic that appears in the Add/Remove
           Programs control panel for the application.
         -->
-        <!--<Icon Id='ProductICO' SourceFile='wix\Product.ico'/>-->
-        <!--<Property Id='ARPPRODUCTICON' Value='ProductICO' />-->
+        <Icon Id='ProductICO' SourceFile='wix\Product.ico'/>
+        <Property Id='ARPPRODUCTICON' Value='ProductICO' />
 
         
         <!--
@@ -177,7 +181,7 @@
         <!--<Property Id='ARPHELPLINK' Value='ChangeMe'/>-->
 
         <UI>
-            <UIRef Id='WixUI_FeatureTree'/>
+            <UIRef Id='WixUI_Advanced'/>
             <!--
               Disabling the EULA dialog in the installer is a two step process:
 
@@ -194,7 +198,7 @@
           Disabling the EULA dialog in the installer requires commenting out
           or removing the following `WixVariable` tag
         -->
-        <WixVariable Id='WixUILicenseRtf' Value='C:\\Users\\surfn\\Rust for Project\\drip-terminal\\LICENSE.rtf'/>
+        <WixVariable Id='WixUILicenseRtf' Value='LICENSE.rtf'/>
         
         
         <!--

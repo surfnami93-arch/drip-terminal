@@ -240,6 +240,7 @@ impl App {
 
         match path {
             Some(p) => {
+                println!("{}", &p.display());
                 self.excuting_exe(&p, Some(rest.into_iter().map(|s| s.to_string()).collect()))
             }
             None => println!("{} is not found", &input),
